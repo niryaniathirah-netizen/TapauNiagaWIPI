@@ -1,0 +1,11 @@
+# uploads/ only holds menu photos sent by vendors. Never run anything in here as code,
+# even if someone manages to upload a file with a .php name.
+<FilesMatch "\.(php\d?|phtml|phar|pht|cgi|pl|py|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

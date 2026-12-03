@@ -1,0 +1,10 @@
+# includes/ only holds files that other pages load with require (config, database
+# connection, guards, header/footer). Nobody should open them directly in the browser,
+# especially config.local.php with the live database password.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

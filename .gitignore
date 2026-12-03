@@ -1,0 +1,22 @@
+# Files Git must never upload to GitHub.
+
+# The live hosting database login (password) - keep it only on the hosting server
+includes/config.local.php
+
+# Photos uploaded while testing: keep only the 5 sample photos the SQL file uses
+uploads/menu/*
+!uploads/menu/nasi.jpg
+!uploads/menu/kuih.jpg
+!uploads/menu/teh.jpg
+!uploads/menu/laksa.jpg
+!uploads/menu/kolok.jpg
+
+# Database backups and exports with test data (database/tapauniaga_db.sql is still included)
+*backup*.sql
+*.sql.gz
+*.zip
+
+# Windows / editor files
+Thumbs.db
+desktop.ini
+.vscode/

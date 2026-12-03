@@ -1,0 +1,372 @@
+/* TapauNiaga theme - the look of our design-stage HTML prototype: beige page, white navbar,
+   brown serif headings, light-blue accent and sun-yellow food tiles. Loaded after Bootstrap 5.
+   Small changes from the prototype, for readability (WCAG AA needs 4.5:1 for normal text, 3:1 for large):
+     - dark text on the light-blue buttons (white on light blue is only 1.6:1; --ink on --sky is 9.6:1)
+     - the big ticket time uses a deeper shade of the light blue (3.3:1, large text)
+     - hover colours stay in the theme (the prototype still had a red/navy hover from an older theme) */
+:root{
+    --navy:#5a461f;        /* brown: headings, prices, outline chips (name kept from the prototype) */
+    --sky:#a9d1ee;         /* light-blue accent (called --red in the prototype stylesheet) */
+    --sky-hover:#8cc0e6;
+    --sky-deep:#4a94c8;    /* light blue dark enough for large text on white */
+    --sun:#f6bd2d;
+    --paper:#e0dac6;       /* beige page background */
+    --ink:#1d2433;
+    --line:#e4e1d8;
+    --ok:#2e7d4f;
+    /* fonts loaded in includes/header.php (Google Fonts). Young Serif only has weight 400,
+       so text using it stays at 400 instead of a fake bold. */
+    --font-head:'Young Serif',Georgia,'Times New Roman',serif;
+    --font-body:'Atkinson Hyperlegible',Verdana,system-ui,sans-serif
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;     /* lets the footer sit at the bottom on short pages */
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55
+}
+main{
+    flex:1 0 auto
+}
+
+h1,h2,h3,h4,.brand{
+    font-family:var(--font-head);
+    font-weight:400;
+    color:var(--navy);
+    letter-spacing:-.02em
+}
+
+/* ---------- navbar ---------- */
+.navbar{
+    background:#fff;
+    border-bottom:1px solid var(--line)
+}
+
+.brand{
+    font-size:1.35rem;
+    text-decoration:none
+}
+
+.brand span{
+    color:var(--sky)           /* logo word "Niaga" (decorative) */
+}
+
+.nav-link{
+    color:var(--ink);
+    font-weight:500
+}
+.nav-link:hover,.nav-link:focus{
+    color:var(--navy)
+}
+
+.nav-link.active{
+    color:var(--navy);
+    font-weight:700;
+    text-decoration:underline;
+    text-decoration-color:var(--sky);
+    text-decoration-thickness:3px;
+    text-underline-offset:.35em
+}
+
+/* ---------- buttons ---------- */
+.btn{
+    min-height:44px;           /* big tappable targets on phones */
+    display:inline-flex;
+    align-items:center;
+    justify-content:center
+}
+
+.btn-tapau{
+    background:var(--sky);
+    color:var(--ink);
+    border:0;
+    font-weight:600;
+    padding:.6rem 1.2rem;
+    border-radius:.6rem
+}
+
+.btn-tapau:hover,.btn-tapau:focus,.btn-tapau.active{
+    background:var(--sky-hover);
+    color:var(--ink)
+}
+.btn-tapau:disabled,.btn-tapau.disabled{
+    background:#d3dde5;
+    color:#5b6470
+}
+
+.btn-navy{
+    background:var(--navy);
+    color:#fff;
+    border:0;
+    border-radius:.6rem
+}
+
+.btn-navy:hover,.btn-navy:focus{
+    background:#463615;
+    color:#fff
+}
+
+:focus-visible{
+    outline:3px solid var(--sun);
+    outline-offset:2px
+}
+
+img{
+    max-width:100%;
+    height:auto
+}
+
+/* ---------- homepage hero ---------- */
+.hero{
+    padding-top:3rem;          /* only top/bottom: keeps the container side padding, so the row gutters do not overflow on phones */
+    padding-bottom:2rem
+}
+
+.hero h1{
+    font-size:clamp(2.4rem,8vw,4.6rem);
+    line-height:1
+}
+
+/* pickup ticket (homepage example + order_success.php) */
+.ticket{
+    background:#fff;
+    border:2px dashed var(--navy);
+    border-radius:1rem;
+    padding:1.25rem;
+    max-width:340px;
+    margin:0 auto;
+    transform:rotate(2deg)
+}
+
+.ticket .slot{
+    font-family:var(--font-head);
+    font-size:2.4rem;
+    color:var(--sky-deep)
+}
+
+/* ---------- menu cards ---------- */
+.food{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:.9rem;
+    overflow:hidden;
+    height:100%;
+    display:flex;
+    flex-direction:column
+}
+
+.food .thumb{
+    aspect-ratio:4/3;
+    background:linear-gradient(135deg,var(--sun),#fde8a6);
+    display:grid;
+    place-items:center;
+    font-size:3rem;
+    position:relative          /* so a photo can fill the whole tile */
+}
+/* vendor photo: fills the 4:3 tile and is cropped to fit, never stretched */
+.food .thumb img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+
+.food .body{
+    padding:1rem;
+    display:flex;
+    flex-direction:column;
+    gap:.4rem;
+    flex:1
+}
+
+/* item name: a heading for screen readers, styled like the prototype's bold name */
+.food .food-name{
+    font-family:var(--font-body);
+    font-size:1rem;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:0;
+    margin:0
+}
+
+.food .price{
+    font-weight:700;
+    color:var(--navy)
+}
+
+.food .add-form{
+    margin-top:auto            /* keeps the button at the bottom of every card */
+}
+
+.food.soldout{
+    opacity:.55
+}
+
+/* ---------- stall / status filter chips ---------- */
+.stall-chip{
+    border:1px solid var(--navy);
+    background:#fff;
+    color:var(--navy);
+    border-radius:2rem;
+    padding:.35rem 1rem;
+    white-space:nowrap
+}
+.stall-chip.on{
+    background:var(--navy);
+    color:#fff
+}
+
+.chips{
+    display:flex;
+    gap:.5rem;
+    overflow-x:auto;           /* scrolls sideways on tiny screens */
+    padding-bottom:.5rem
+}
+
+/* ---------- order status badges + stepper ---------- */
+.status{
+    font-size:.8rem;
+    font-weight:600;
+    padding:.25rem .7rem;
+    border-radius:2rem;
+    white-space:nowrap
+}
+
+.status.pending{
+    background:#fff1cc;
+    color:#8a6200
+}
+
+.status.confirmed{
+    background:#dbe7fb;
+    color:var(--navy)
+}
+
+.status.preparing{
+    background:#ffe0d6;
+    color:#a63a14
+}
+
+.status.ready{
+    background:#d9f1e2;
+    color:var(--ok)
+}
+
+.status.completed{
+    background:#e9e9e9;
+    color:#555
+}
+
+.status.cancelled{
+    background:#f8d7da;
+    color:#842029
+}
+
+.steps{
+    display:flex;
+    gap:.25rem;
+    margin:.75rem 0 0
+}
+
+.steps div{
+    flex:1;
+    height:6px;
+    border-radius:3px;
+    background:var(--line)
+}
+
+.steps div.done{
+    background:var(--navy)
+}
+
+.steps div.now{
+    background:var(--sky)
+}
+
+/* ---------- panels, forms, tables ---------- */
+.panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:.9rem;
+    padding:1.1rem
+}
+
+.table-wrap{
+    overflow-x:auto            /* wide tables never break the page */
+}
+
+.auth{
+    max-width:440px;
+    margin:2.5rem auto
+}
+
+.qty-input{
+    max-width:80px
+}
+
+/* vendor menu table: room for the editable name/description inputs */
+.item-edit{
+    min-width:220px
+}
+
+/* messages after a form is sent */
+.flash{
+    border-radius:.6rem;
+    padding:.6rem 1rem;
+    margin-bottom:1rem;
+    font-weight:500
+}
+.flash.ok{
+    background:#d9f1e2;
+    color:var(--ok)
+}
+.flash.err{
+    background:#f8d7da;
+    color:#842029
+}
+
+/* ---------- contact page (contact.php) ---------- */
+.contact-lead{
+    font-size:clamp(1.05rem,2.5vw,1.25rem);
+    max-width:60ch;
+    margin-bottom:0
+}
+/* white band across the page with the address and customer-service details */
+.contact-band{
+    background:#fff;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:3rem 0;
+    font-size:clamp(1.05rem,2.5vw,1.3rem);
+    line-height:1.8
+}
+.contact-band h2{
+    font-size:clamp(1.4rem,3.5vw,1.75rem);
+    margin-bottom:1rem
+}
+.contact-band address{
+    font-style:normal
+}
+.contact-band a{
+    color:var(--navy);
+    overflow-wrap:anywhere      /* long email address never pushes the page sideways */
+}
+
+/* ---------- footer ---------- */
+.footer{
+    border-top:1px solid var(--line);
+    padding:1.5rem 0;
+    color:#4b5563;
+    font-size:.9rem;
+    margin-top:auto
+}
+
+@media (prefers-reduced-motion:no-preference){
+    .food{transition:box-shadow .15s}
+    .food:hover{box-shadow:0 6px 18px rgba(90,70,31,.14)}
+}

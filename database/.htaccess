@@ -1,0 +1,9 @@
+# database/ holds the SQL dump (schema + seed data, including password hashes).
+# It is imported through phpMyAdmin, never downloaded from the website.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
