@@ -98,7 +98,7 @@ require __DIR__ . '/includes/header.php';
 
   <section id="contact" class="mt-4 mb-4">
     <h2>Contact us</h2>
-    <p>Questions? Email <a href="mailto:tapauniaga@example.com">tapauniaga@example.com</a>,
+    <p>Questions? Email <a href="mailto:tapauniaga@gmail.com">tapauniaga@gmail.com</a>,
       or see our <a href="contact.php">Contact Us page</a> for our address, phone number and opening hours.</p>
   </section>
 </main>

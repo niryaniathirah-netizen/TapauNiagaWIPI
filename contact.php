@@ -30,7 +30,7 @@ require __DIR__ . '/includes/header.php';
         <div class="col-md-6">
           <h2>Address</h2>
           <address class="mb-0">
-            FSKPM Niaga, Level 1,<br>
+            FSKPM Niaga, Level G,<br>
             Faculty of Cognitive Sciences and Human Development,<br>
             UNIMAS, Jalan Datuk Mohammad Musa,<br>
             94300 Kota Samarahan, Sarawak.
@@ -40,7 +40,7 @@ require __DIR__ . '/includes/header.php';
           <h2>Customer Services</h2>
           <p class="mb-0">
             Phone: <a href="tel:01234567891">012-34567891</a><br>
-            Email: <a href="mailto:tapauniaga@example.com">tapauniaga@example.com</a><br>
+            Email: <a href="mailto:tapauniaga@gmail.com">tapauniaga@gmail.com</a><br>
             Monday to Friday<br>
             9:00 am - 5:00 pm
           </p>
